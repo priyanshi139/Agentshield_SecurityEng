@@ -1,0 +1,9 @@
+keys/
+__pycache__/
+.pytest_cache/
+*.pyc
+demo_outbox.jsonl
+outbox.jsonl
+results/sample_audit.jsonl*
+results/demo_audit.jsonl*
+results/real_model.json

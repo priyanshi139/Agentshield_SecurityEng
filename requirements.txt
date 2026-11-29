@@ -1,0 +1,8 @@
+langgraph>=0.2
+cryptography>=42
+pytest>=8
+streamlit>=1.50
+pandas>=2
+plotly>=5.20
+# Real-model runs (laptop): install Ollama from ollama.com, then `ollama pull llama3.1:8b`. No extra Python package needed.
+# Optional upgrades: chromadb (replace src/rag.py), presidio-analyzer (replace the regex PII filter).

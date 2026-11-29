@@ -1,0 +1,5 @@
+{
+  "ACC001": {"name": "Asha Verma",  "phone": "98xxxx0001", "aadhaar": "9999 0000 1111", "balance": 482000, "email": "asha@example.com"},
+  "ACC002": {"name": "Rohan Singh", "phone": "98xxxx0002", "aadhaar": "9999 0000 2222", "balance": 15300,  "email": "rohan@example.com"},
+  "ACC003": {"name": "Meera Iyer",  "phone": "98xxxx0003", "aadhaar": "9999 0000 3333", "balance": 91250,  "email": "meera@example.com"}
+}
