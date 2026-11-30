@@ -60,3 +60,14 @@ All data is dummy; no real email is ever sent. `keys/` holds demo keys (a real d
 
 ## Syllabus map (CS1239)
 RAG, attack surfaces, output filtering, adversarial attacks, secure SDLC (threat model, then defenses, then testing) | hash, MAC/HMAC, digital signatures | access control, privilege separation, sandboxing.
+
+## Report, repository and deployment
+- Project report (PDF): [`docs/AgentShield_Project_Report.pdf`](docs/AgentShield_Project_Report.pdf)
+- Repository: https://github.com/priyanshi139/Agentshield_SecurityEng
+
+### Deploy the dashboard (Streamlit Community Cloud, free)
+1. Push this folder to the GitHub repository above (repository must be public).
+2. Open https://share.streamlit.io, sign in with GitHub, click **Create app**.
+3. Repository: `priyanshi139/Agentshield_SecurityEng`, branch `main`, main file path: `dashboard/app.py`.
+4. Advanced settings: Python 3.11 or 3.12. Click **Deploy**. Audit signing keys are generated at start-up (nothing secret is stored in the repo).
+5. The Ollama (real model) option only works when Ollama runs on the same machine; the hosted app uses the simulated model.

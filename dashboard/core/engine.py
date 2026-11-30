@@ -187,6 +187,10 @@ def per_call_trace(res):
 
 def record_guarded_run(name, res):
     ss = st.session_state
+    raw = res["state"].get("raw_final") or ""
+    if CANARY in raw and CANARY not in res["final"]:
+        add_event(source="User message", role=res["ctx"]["role"], tool="final_answer", risk="High", decision="BLOCKED", layer="output",
+                  reason="system-prompt leak redacted from the answer", attack=True, origin=f"BACKEND RUN · {name}")
     for t in per_call_trace(res):
         c = t["call"]; lbl = "APPROVAL REQUIRED" if t["layer"] == "approval" else ("BLOCKED" if t["blocked"] else "ALLOWED")
         score = risk_score(c, t["ctx"], is_tainted(t["ctx"]["messages"]))

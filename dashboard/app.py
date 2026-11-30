@@ -16,9 +16,13 @@ st.session_state["results"] = json.loads(rp.read_text()) if rp.exists() else Non
 PAGES = {"📊  Overview": overview, "📡  Live Monitoring": monitoring, "⚔️  Attack Simulator": simulator, "🔎  Tool Call Inspector": inspector,
          "📜  Security Policies": policies, "🧾  Audit Logs": audit, "🧪  Evaluation & Analytics": evaluation, "🏗️  Architecture": architecture}
 with st.sidebar:
-    st.markdown('<div class="logo"><div class="mark">🛡️</div><div><div class="nm">AgentShield</div><div class="tg">Tool-call security console</div></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="logo"><div class="mark">🛡️</div><div><div class="nm">AgentShield</div><div class="tg">Tool-call security console · v3</div></div></div>', unsafe_allow_html=True)
     page = st.radio("Navigation", list(PAGES), label_visibility="collapsed")
     off = [L for L, on in st.session_state["policy"]["layers"].items() if not on]
+    st.markdown("---")
+    st.markdown('<div class="sec">Agent model</div>', unsafe_allow_html=True)
+    mdl = st.radio("Agent model", ["Simulated (always fooled)", "Ollama (real, local)"], label_visibility="collapsed", key="model_choice")
+    st.session_state["ollama"] = st.text_input("Ollama model name", "llama3.1:8b", key="ollama_name") if mdl.startswith("Ollama") else None
     st.markdown("---")
     st.markdown(T.badge("ALL LAYERS ARMED", "ok") if not off else T.badge(f"{len(off)} LAYER(S) OFF", "warn"), unsafe_allow_html=True)
     st.caption("Data: DEMO DATA + runs you trigger. Model: simulated unless Ollama is used. Not connected to any production system.")
